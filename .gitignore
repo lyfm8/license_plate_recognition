@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+pkhoa/trocr_small_none_best_model/
+
+runs/
+output/
