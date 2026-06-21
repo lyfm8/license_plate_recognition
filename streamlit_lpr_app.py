@@ -424,6 +424,7 @@ def detect_plates(
         for b, s in zip(boxes_out, scores_out):
             x1, y1, x2, y2 = map(float, b)
             dets.append({"box": [x1, y1, x2, y2], "score": float(s), "class": 1})
+        dets = nms_xyxy(dets, iou_thr=float(nms_iou_thr))
         dets = sorted(dets, key=lambda d: (d["box"][1], d["box"][0]))
         return dets
 
@@ -451,6 +452,7 @@ def detect_plates(
         for b, s in zip(boxes_out, scores_out):
             x1, y1, x2, y2 = float(b[0]) * scale_x, float(b[1]) * scale_y, float(b[2]) * scale_x, float(b[3]) * scale_y
             dets.append({"box": [x1, y1, x2, y2], "score": float(s), "class": 1})
+        dets = nms_xyxy(dets, iou_thr=float(nms_iou_thr))
         dets = sorted(dets, key=lambda d: (d["box"][1], d["box"][0]))
         return dets
 

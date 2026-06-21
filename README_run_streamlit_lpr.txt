@@ -1,31 +1,56 @@
-HƯỚNG DẪN CHẠY DEMO STREAMLIT NHẬN DIỆN BIỂN SỐ
+HƯỚNG DẪN CÀI ĐẶT VÀ CHẠY DỰ ÁN TRÊN MÁY TÍNH MỚI
+=================================================
 
-1) Đặt các file cùng một thư mục:
-   - streamlit_lpr_app.py
-   - model_best.pth.tar
-   - abinet_ocr_best_clean.pth
-   - requirements_streamlit_lpr.txt
+Dự án này sử dụng Streamlit để tạo giao diện nhận diện biển số xe (Detection + OCR). 
+Do các file model weight (dung lượng lớn) không được lưu trữ trên Github, bạn cần thực hiện theo các bước sau để máy tính mới có thể chạy được code.
 
-2) Cài thư viện:
-   pip install -r requirements_streamlit_lpr.txt
+BƯỚC 1: LẤY MÃ NGUỒN TỪ GITHUB
+-------------------------------------------------
+Mở terminal (hoặc Command Prompt) và clone code về máy:
+    git clone https://github.com/lyfm8/license_plate_recognition.git
+    cd license_plate_recognition
 
-   Nếu môi trường bạn đã train ABINet/MMOCR trên Kaggle thì thường đã có:
-   mmocr==1.0.1, mmengine==0.10.7, mmcv==2.1.0, mmdet==3.3.0.
+BƯỚC 2: CÀI ĐẶT MÔI TRƯỜNG PYTHON
+-------------------------------------------------
+Cần đảm bảo máy tính đã cài đặt Python (khuyên dùng Python 3.9 - 3.11).
+Nên tạo một môi trường ảo (virtual environment) để tránh xung đột thư viện:
 
-3) Chạy app:
-   streamlit run streamlit_lpr_app.py
+    # Khởi tạo môi trường ảo
+    python -m venv .venv
+    
+    # Kích hoạt môi trường ảo (Windows)
+    .venv\Scripts\activate
+    
+    # Cài đặt các thư viện yêu cầu
+    pip install -r requirements_streamlit_lpr.txt
 
-4) Upload ảnh xe trên giao diện.
+BƯỚC 3: TẢI VÀ ĐẶT MODEL WEIGHTS VÀO ĐÚNG VỊ TRÍ
+-------------------------------------------------
+Các file model nặng (có đuôi .pt, .pth, .safetensors, .ckpt) không có sẵn trong code tải về. Bạn cần:
+1. Xin file nén chứa Models từ chủ dự án (thường được gửi qua Google Drive, OneDrive).
+2. Tải về và giải nén.
+3. Chép đè toàn bộ các thư mục vừa giải nén (bao gồm: dkhoa, duy, pkhoa, van) vào thẳng thư mục gốc của dự án này.
 
-Pipeline trong app:
-Ảnh gốc -> XLAS trước detect -> EfficientDet-D0 -> crop biển số -> XLAS crop -> resize 128x32 -> ABINet/MMOCR -> text biển số.
+Cấu trúc thư mục sau khi chép xong PHẢI TRÔNG NHƯ SAU:
+license_plate_recognition/
+  |-- streamlit_lpr_app.py
+  |-- models_extra.py
+  |-- requirements_streamlit_lpr.txt
+  |-- dkhoa/
+  |     |-- best_model_faster_rcnn.pth
+  |     |-- best_sar.pth
+  |-- duy/
+  |     |-- YOLOv8m-Detection.pt
+  |     |-- parseq_best_original.ckpt
+  |-- pkhoa/
+  |     |-- ...
+  |-- van/
+        |-- ...
 
-Nếu app báo không thấy checkpoint:
-- Sửa đường dẫn ở sidebar, hoặc
-- Đặt model_best.pth.tar và abinet_ocr_best_clean.pth cùng thư mục với streamlit_lpr_app.py.
+BƯỚC 4: CHẠY ỨNG DỤNG
+-------------------------------------------------
+Sau khi hoàn tất cài đặt thư viện và chuẩn bị file model, hãy chạy lệnh sau:
 
-Nếu detect không ra bbox:
-- Thử giảm ngưỡng confidence detect xuống 0.20 hoặc 0.15.
+    streamlit run streamlit_lpr_app.py
 
-Nếu OCR sai nhiều:
-- Thử đổi resize crop cho OCR giữa direct_resize_128x32 và letterbox_pad_128x32.
+Trình duyệt sẽ tự động mở lên giao diện sử dụng ứng dụng. Chúc bạn thành công!
